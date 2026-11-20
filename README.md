@@ -76,3 +76,9 @@ por objeto. O `tempo_estimado` é guardado em minutos.
 Parâmetros isolados em `config.py` (passam facilmente para a BD/área administrativa), campo
 `estado` já existente em `orcamento`, lógica de cálculo e validação em módulos próprios, e
 rotas num *blueprint* que aceita novos módulos (admin, autenticação) sem reestruturar.
+
+## Declaração de utilização de IA
+
+O ChatGPT/Codex foi utilizado como ferramenta de apoio durante a implementação e a preparação da
+documentação. As sugestões foram analisadas e adaptadas pelo estudante, que mantém a
+responsabilidade pelas decisões e pelo conteúdo final do projeto.
