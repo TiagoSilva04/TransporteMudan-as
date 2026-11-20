@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada{% endblock %}
+{% block conteudo %}
+<section class="contentor pagina-simples">
+  <h1>Não encontrámos esta página</h1>
+  <p>O endereço pode estar errado ou o orçamento pode não existir.</p>
+  <a class="btn" href="{{ url_for('main.index') }}">Voltar ao início</a>
+</section>
+{% endblock %}
