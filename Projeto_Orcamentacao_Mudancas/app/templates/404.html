@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada{% endblock %}
+{% block conteudo %}
+<section class="erro-404">
+  <div class="erro-404__caixa" aria-hidden="true">
+    <span class="etiqueta__fita"></span>
+    <span class="erro-404__codigo">404</span>
+  </div>
+  <h1>Esta caixa ficou perdida na mudança</h1>
+  <p>A página que procura não existe ou o número do orçamento não está correto.</p>
+  <div class="heroi__acoes">
+    <a class="botao botao--principal" href="{{ url_for('main.index') }}">Voltar ao início</a>
+    <a class="botao botao--secundario" href="{{ url_for('main.orcamento_form') }}">Pedir orçamento</a>
+  </div>
+</section>
+{% endblock %}

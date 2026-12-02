@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block titulo %}Estimativa {{ o.numero_orcamento }}{% endblock %}
+{% block body_class %}pagina-resumo{% endblock %}
+{% block conteudo %}
+<div class="resumo">
+  <header class="cabecalho-pagina resumo__cabecalho">
+    <p class="sobretitulo">Resumo da estimativa</p>
+    <h1>{{ o.numero_orcamento }}</h1>
+    <p class="resumo__estado">Estado: <span class="estado estado--{{ o.estado|lower }}">{{ o.estado }}</span>
+      {% if o.estado == 'Pendente' %}<span class="resumo__estado-nota">a aguardar confirmação da empresa</span>{% endif %}</p>
+  </header>
+
+  <div class="aviso-estimativa" role="note">
+    <span class="aviso-estimativa__icone" aria-hidden="true">!</span>
+    <p><strong>Isto é uma estimativa, não um preço fechado.</strong> O preço final pode variar e só é válido depois de a empresa o confirmar.</p>
+  </div>
+
+  <div class="resumo__grelha">
+    <aside class="talao-coluna" aria-labelledby="titulo-talao">
+      <section class="talao">
+        <h2 id="titulo-talao" class="talao__titulo">Valores estimados</h2>
+        <p class="talao__ref">{{ o.numero_orcamento }} · {{ o.data_criacao|data_pt }}</p>
+        <dl class="talao__linhas">
+          <div><dt>Tempo estimado</dt><dd>{{ o.tempo_estimado|duracao }}</dd></div>
+          <div><dt>Preço por hora (provisório)</dt><dd>{{ o.preco_hora|eur }}</dd></div>
+          <div><dt>Preço base estimado</dt><dd>{{ o.subtotal|eur }}</dd></div>
+          <div><dt>IVA estimado ({{ o.taxa_iva|percentagem }})</dt><dd>{{ o.valor_iva|eur }}</dd></div>
+          <div class="talao__total"><dt>Total estimado</dt><dd>{{ o.total|eur }}</dd></div>
+        </dl>
+        <p class="talao__nota">O tempo real e o preço podem ser diferentes (acessos, distâncias, objetos não listados). Valores indicativos e não vinculativos.</p>
+      </section>
+      <div class="talao__acoes nao-imprimir">
+        <a class="botao botao--principal" href="{{ url_for('main.orcamento_form') }}">Novo pedido</a>
+      </div>
+    </aside>
+
+    <div class="resumo__detalhe">
+      <section class="cartao" aria-labelledby="titulo-cliente">
+        <h2 id="titulo-cliente">Cliente e mudança</h2>
+        <dl class="dados">
+          <div><dt>Nome</dt><dd>{{ o.nome }}</dd></div>
+          <div><dt>Email</dt><dd>{{ o.email }}</dd></div>
+          <div><dt>Telefone</dt><dd>{{ o.telefone }}</dd></div>
+          <div><dt>Data pretendida</dt><dd>{{ o.data_pretendida|data_pt }}</dd></div>
+          <div class="dados__largo"><dt>Morada de origem</dt><dd>{{ o.morada_origem }}</dd></div>
+          <div class="dados__largo"><dt>Morada de destino</dt><dd>{{ o.morada_destino }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-inv">
+        <h2 id="titulo-inv">Inventário <span class="cartao__contagem">{{ o.divisoes|length }} {{ 'divisão' if o.divisoes|length == 1 else 'divisões' }}, {{ o.total_objetos }} {{ 'objeto' if o.total_objetos == 1 else 'objetos' }}</span></h2>
+        {% for div in o.divisoes %}
+          <div class="inv-divisao">
+            <h3>{{ div.nome }}</h3>
+            <ul class="inv-lista">
+              {% for obj in div.objetos %}
+                <li>
+                  <span class="inv-lista__qtd">{{ obj.quantidade }} ×</span>
+                  <span class="inv-lista__nome">{{ obj.descricao }}</span>
+                  <span class="inv-lista__selos">
+                    {% if obj.necessita_desmontagem %}<em class="selo">desmontagem</em>{% endif %}
+                    {% if obj.fragil %}<em class="selo selo--fragil">frágil</em>{% endif %}
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

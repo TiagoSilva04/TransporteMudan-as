@@ -1,0 +1,6 @@
+GET / -> 200
+GET /orcamento -> 200
+POST /orcamento (invalido) -> 400
+POST /orcamento (valido) -> 302 /orcamento/1
+GET resumo -> 200
+SMOKE_DEMO: PASSOU

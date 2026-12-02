@@ -1,0 +1,49 @@
+test_arredondamento_half_up (tests.test_app.TesteCalculo.test_arredondamento_half_up) ... ok
+test_caso_de_verificacao (tests.test_app.TesteCalculo.test_caso_de_verificacao)
+2 Sofás c/ desmontagem + 1 TV frágil + 1 Piano = 105 min, 78,75 €, 18,11 €, 96,86 €. ... ok
+test_catalogo_ignora_maiusculas_e_espacos (tests.test_app.TesteCalculo.test_catalogo_ignora_maiusculas_e_espacos) ... ok
+test_objeto_fora_do_catalogo (tests.test_app.TesteCalculo.test_objeto_fora_do_catalogo) ... ok
+test_varias_divisoes (tests.test_app.TesteCalculo.test_varias_divisoes) ... ok
+test_resumo_tem_aviso_e_rotulos_estimado (tests.test_app.TesteEstimativa.test_resumo_tem_aviso_e_rotulos_estimado) ... ok
+test_data (tests.test_app.TesteFormatacao.test_data) ... ok
+test_duracao (tests.test_app.TesteFormatacao.test_duracao) ... ok
+test_eur (tests.test_app.TesteFormatacao.test_eur) ... ok
+test_404_orcamento_inexistente (tests.test_app.TestePaginas.test_404_orcamento_inexistente) ... ok
+test_404_rota_inexistente (tests.test_app.TestePaginas.test_404_rota_inexistente) ... ok
+test_formulario (tests.test_app.TestePaginas.test_formulario) ... ok
+test_pagina_inicial (tests.test_app.TestePaginas.test_pagina_inicial) ... ok
+test_cascade_e_foreign_keys (tests.test_app.TestePersistencia.test_cascade_e_foreign_keys) ... ok
+test_dados_mantidos_ao_reiniciar (tests.test_app.TestePersistencia.test_dados_mantidos_ao_reiniciar) ... ok
+test_erro_nao_grava_nada (tests.test_app.TestePersistencia.test_erro_nao_grava_nada) ... ok
+test_flags_desmontagem_e_fragil (tests.test_app.TestePersistencia.test_flags_desmontagem_e_fragil) ... ok
+test_grava_em_todas_as_tabelas (tests.test_app.TestePersistencia.test_grava_em_todas_as_tabelas) ... ok
+test_mensagem_de_confirmacao (tests.test_app.TestePersistencia.test_mensagem_de_confirmacao) ... ok
+test_numeros_de_orcamento_unicos (tests.test_app.TestePersistencia.test_numeros_de_orcamento_unicos) ... ok
+test_resumo_com_todos_os_dados (tests.test_app.TestePersistencia.test_resumo_com_todos_os_dados) ... ok
+test_rollback_em_caso_de_erro (tests.test_app.TestePersistencia.test_rollback_em_caso_de_erro)
+Se algo falhar a meio da gravação, nada fica gravado (transação única). ... ok
+test_valores_gravados (tests.test_app.TestePersistencia.test_valores_gravados) ... ok
+test_campos_vazios (tests.test_app.TesteValidacao.test_campos_vazios) ... ok
+test_dados_preservados_apos_erro (tests.test_app.TesteValidacao.test_dados_preservados_apos_erro) ... ok
+test_data_de_hoje_aceite (tests.test_app.TesteValidacao.test_data_de_hoje_aceite) ... ok
+test_data_invalida (tests.test_app.TesteValidacao.test_data_invalida) ... ok
+test_data_no_passado (tests.test_app.TesteValidacao.test_data_no_passado) ... ok
+test_divisao_sem_nome (tests.test_app.TesteValidacao.test_divisao_sem_nome) ... ok
+test_divisao_sem_objetos (tests.test_app.TesteValidacao.test_divisao_sem_objetos) ... ok
+test_email_invalido (tests.test_app.TesteValidacao.test_email_invalido) ... ok
+test_escapa_html (tests.test_app.TesteValidacao.test_escapa_html) ... ok
+test_inventario_vazio (tests.test_app.TesteValidacao.test_inventario_vazio) ... ok
+test_json_com_formato_errado (tests.test_app.TesteValidacao.test_json_com_formato_errado) ... ok
+test_json_invalido (tests.test_app.TesteValidacao.test_json_invalido) ... ok
+test_morada_curta (tests.test_app.TesteValidacao.test_morada_curta) ... ok
+test_nome_curto (tests.test_app.TesteValidacao.test_nome_curto) ... ok
+test_objeto_sem_nome (tests.test_app.TesteValidacao.test_objeto_sem_nome) ... ok
+test_quantidade_invalida (tests.test_app.TesteValidacao.test_quantidade_invalida) ... ok
+test_telefone_internacional_valido (tests.test_app.TesteValidacao.test_telefone_internacional_valido) ... ok
+test_telefone_invalido (tests.test_app.TesteValidacao.test_telefone_invalido) ... ok
+test_clientes_reutilizados_pelo_email (tests.test_app.TesteVariosOrcamentosPorCliente.test_clientes_reutilizados_pelo_email) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 2.635s
+
+OK
