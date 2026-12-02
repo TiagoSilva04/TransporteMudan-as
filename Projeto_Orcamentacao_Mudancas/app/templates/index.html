@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block body_class %}pagina-inicio{% endblock %}
+{% block conteudo %}
+<section class="heroi">
+  <div class="heroi__texto">
+    <p class="sobretitulo">Sistema Web de Orçamentação de Transportes e Mudanças</p>
+    <h1>Saiba quanto pode custar a sua mudança, <span class="realce">antes de fazer as caixas.</span></h1>
+    <p class="heroi__intro">Indique os seus dados, de onde para onde vai e o que há para transportar em cada divisão da casa. Em poucos minutos recebe uma estimativa do tempo e do custo, sem telefonemas nem visitas para medir.</p>
+    <div class="heroi__acoes">
+      <a class="botao botao--principal" href="{{ url_for('main.orcamento_form') }}">Pedir orçamento</a>
+      <a class="botao botao--secundario" href="#como-funciona">Como funciona</a>
+    </div>
+    <p class="aviso-curto" role="note">
+      <span class="aviso-curto__icone" aria-hidden="true">!</span>
+      <span>Vai receber uma <strong>estimativa indicativa</strong>, não um preço fechado nem uma certeza. O preço final é confirmado pela empresa.</span>
+    </p>
+  </div>
+
+  <figure class="etiqueta" aria-label="Exemplo de inventário">
+    <span class="etiqueta__fita" aria-hidden="true"></span>
+    <figcaption class="etiqueta__titulo">
+      <span>Sala</span>
+      <span class="etiqueta__seta" aria-hidden="true">↑ este lado para cima</span>
+    </figcaption>
+    <ul class="etiqueta__lista">
+      <li><span>2 × Sofá</span><em class="selo">desmontagem</em></li>
+      <li><span>1 × Televisão</span><em class="selo selo--fragil">frágil</em></li>
+      <li><span>1 × Piano</span></li>
+    </ul>
+    <div class="etiqueta__total">
+      <span>Tempo estimado</span><strong>1&nbsp;h 45&nbsp;min</strong>
+    </div>
+    <p class="etiqueta__nota">Exemplo ilustrativo</p>
+  </figure>
+</section>
+
+<section class="passos" id="como-funciona" aria-labelledby="titulo-passos">
+  <h2 id="titulo-passos">Como funciona</h2>
+  <ol class="passos__lista">
+    <li class="passo">
+      <span class="passo__num" aria-hidden="true">1</span>
+      <h3>Os seus dados</h3>
+      <p>Nome, email e telefone, para a empresa o poder contactar.</p>
+    </li>
+    <li class="passo">
+      <span class="passo__num" aria-hidden="true">2</span>
+      <h3>A mudança</h3>
+      <p>Morada de origem, morada de destino e a data pretendida.</p>
+    </li>
+    <li class="passo">
+      <span class="passo__num" aria-hidden="true">3</span>
+      <h3>O inventário</h3>
+      <p>Divisão a divisão, o que há para levar, quantas unidades e o que precisa de desmontagem ou é frágil.</p>
+    </li>
+    <li class="passo">
+      <span class="passo__num" aria-hidden="true">4</span>
+      <h3>A estimativa</h3>
+      <p>Tempo estimado, preço base, IVA e total estimados, com um número de referência.</p>
+    </li>
+  </ol>
+  <div class="passos__fim">
+    <a class="botao botao--principal" href="{{ url_for('main.orcamento_form') }}">Pedir orçamento</a>
+  </div>
+</section>
+{% endblock %}

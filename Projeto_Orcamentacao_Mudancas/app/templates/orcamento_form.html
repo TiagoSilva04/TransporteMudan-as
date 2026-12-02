@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block titulo %}Pedir orçamento{% endblock %}
+{% block body_class %}pagina-form{% endblock %}
+
+{% macro campo(nome, tipo="text", autocomplete="", extra={}, ajuda="") -%}
+  {% set erro = erros.get(nome) %}
+  <div class="campo{% if erro %} campo--erro{% endif %}">
+    <label for="{{ nome }}">{{ rotulos[nome] }} <span class="obrigatorio" aria-hidden="true">*</span></label>
+    <input id="{{ nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ dados.get(nome, '') }}"
+           required {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+           {% for k, v in extra.items() %}{{ k }}="{{ v }}" {% endfor %}
+           {% if erro %}aria-invalid="true"{% endif %}
+           aria-describedby="{% if ajuda %}{{ nome }}-ajuda {% endif %}{% if erro %}{{ nome }}-erro{% endif %}">
+    {% if ajuda %}<p class="campo__ajuda" id="{{ nome }}-ajuda">{{ ajuda }}</p>{% endif %}
+    {% if erro %}<p class="campo__erro" id="{{ nome }}-erro">{{ erro }}</p>{% endif %}
+  </div>
+{%- endmacro %}
+
+{% block conteudo %}
+<div class="form-pagina">
+  <header class="cabecalho-pagina">
+    <p class="sobretitulo">Pedido de orçamento</p>
+    <h1>Conte-nos sobre a sua mudança</h1>
+    <p class="aviso-curto" role="note">
+      <span class="aviso-curto__icone" aria-hidden="true">!</span>
+      <span>No fim recebe uma <strong>estimativa</strong>, não uma certeza: o preço final pode variar e só é válido depois de a empresa o confirmar.</span>
+    </p>
+  </header>
+
+  {% if erros or erros_inventario %}
+  <div class="resumo-erros" role="alert" tabindex="-1" id="resumo-erros">
+    <h2>Há {{ (erros|length) + (erros_inventario|length) }} {{ 'problema' if (erros|length) + (erros_inventario|length) == 1 else 'problemas' }} a corrigir</h2>
+    <ul>
+      {% for nome, mensagem in erros.items() %}
+        <li><a href="#{{ nome }}">{{ mensagem }}</a></li>
+      {% endfor %}
+      {% for mensagem in erros_inventario %}
+        <li><a href="#inventario">{{ mensagem }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form class="formulario" method="post" action="{{ url_for('main.orcamento_submeter') }}" novalidate id="form-orcamento">
+    <fieldset class="bloco">
+      <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">1</span> Os seus dados</legend>
+      <div class="grelha grelha--3">
+        {{ campo("nome", autocomplete="name", extra={"minlength": 3, "maxlength": limites.nome}) }}
+        {{ campo("email", tipo="email", autocomplete="email", extra={"maxlength": limites.email, "inputmode": "email"}) }}
+        {{ campo("telefone", tipo="tel", autocomplete="tel", extra={"inputmode": "tel", "maxlength": 20}, ajuda="9 a 15 dígitos, ex.: 912 345 678") }}
+      </div>
+    </fieldset>
+
+    <fieldset class="bloco">
+      <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">2</span> A mudança</legend>
+      <div class="grelha grelha--2">
+        {{ campo("morada_origem", autocomplete="street-address", extra={"minlength": 5, "maxlength": limites.morada}, ajuda="Rua, número, código postal e localidade") }}
+        {{ campo("morada_destino", extra={"minlength": 5, "maxlength": limites.morada}, ajuda="Rua, número, código postal e localidade") }}
+        {{ campo("data_pretendida", tipo="date", extra={"min": hoje}) }}
+      </div>
+    </fieldset>
+
+    <fieldset class="bloco bloco--inventario{% if erros_inventario %} bloco--erro{% endif %}" id="inventario" tabindex="-1">
+      <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">3</span> O inventário</legend>
+      <p class="bloco__intro">Adicione as divisões da casa e, em cada uma, os objetos a transportar. Pode escolher das sugestões ou escrever livremente.</p>
+
+      {% if erros_inventario %}
+      <ul class="campo__erro lista-erros" id="inventario-erros">
+        {% for mensagem in erros_inventario %}<li>{{ mensagem }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+
+      <noscript>
+        <p class="mensagem mensagem--erro">O inventário precisa de JavaScript ativo no browser. Ative-o para continuar.</p>
+      </noscript>
+
+      <div class="inventario" id="inventario-app" data-config="{{ config_js }}">
+        <p class="contador" id="contador" aria-live="polite">0 divisões, 0 objetos</p>
+        <div class="divisoes" id="lista-divisoes" aria-live="polite"></div>
+        <div class="adicionar-divisao">
+          <p class="adicionar-divisao__titulo" id="titulo-add-div">Adicionar divisão</p>
+          <div class="adicionar-divisao__botoes" role="group" aria-labelledby="titulo-add-div" id="botoes-divisoes">
+            {% for nome in divisoes_predefinidas %}
+              <button type="button" class="chip" data-add-divisao="{{ nome }}">+ {{ nome }}</button>
+            {% endfor %}
+            <button type="button" class="chip chip--outra" data-add-divisao="">+ Outra divisão</button>
+          </div>
+        </div>
+      </div>
+
+      <datalist id="lista-nomes-divisoes">
+        {% for nome in divisoes_predefinidas %}<option value="{{ nome }}"></option>{% endfor %}
+      </datalist>
+      <datalist id="lista-objetos">
+        {% for nome in catalogo %}<option value="{{ nome }}"></option>{% endfor %}
+      </datalist>
+
+      <input type="hidden" name="inventario_json" id="inventario_json" value="{{ inventario_json }}">
+    </fieldset>
+
+    <div class="submeter">
+      <p class="submeter__nota">Ao pedir, o seu pedido fica registado como <strong>Pendente</strong> até a empresa confirmar o preço final.</p>
+      <button type="submit" class="botao botao--principal botao--grande">Pedir orçamento</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inventario.js') }}"></script>
+{% endblock %}
